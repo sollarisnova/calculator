@@ -3,17 +3,22 @@ let operator;
 let secondOperand;
 
 const display = document.querySelector('#display');
-const allButtons = [...document.querySelectorAll('div button')];
+const equalAndClear = [...document.querySelectorAll('.makeOperation')];
+const allButtons = [...document.querySelectorAll('.button')];
 
 
 // let the button tell their text content
 for (let button of allButtons) {
+    button.addEventListener('click', () => updateDisplay(button.textContent));
+}
+
+for (let button of equalAndClear){
     button.addEventListener('click', () => console.log(button.textContent));
 }
 
 // this function update the display
 function updateDisplay (textToDisplay) {
-    display.textContent = textToDisplay
+    display.textContent += textToDisplay
 }
 
 

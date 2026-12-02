@@ -39,7 +39,7 @@ body {
     gap: 10px;
 }
 
-.operators {
+div button{
     width: 70px;
     height: 70px;
     font-size: 40px;
