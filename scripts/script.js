@@ -5,7 +5,7 @@ let secondOperand;
 const display1 = document.querySelector('#display-1');
 const display2 = document.querySelector('#display-2');
 
-const clear = document.querySelector('#clear-operator');
+const clearButton = document.querySelector('#clear-operator');
 const equal = document.querySelector('#equal-operator');
 const numberButtons = [...document.querySelectorAll('.numbers')];
 const operatorsButoons = [...document.querySelectorAll('.operators')]
@@ -20,8 +20,8 @@ for (let operator of operatorsButoons) {
     operator.addEventListener('click', () => updateDisplay(operator.textContent, 2));
 }
 
-equal.addEventListener('click', () => console.log(equal.textContent));
-clear.addEventListener('click', () => display1.textContent = '');
+equal.addEventListener('click', () => console.log(equalOperation(firstOperand, operator, secondOperand)));
+clearButton.addEventListener('click', () => clear());
 
 
 // this function update the display
@@ -32,12 +32,35 @@ function updateDisplay (textToDisplay, whatDisplay) {
     }
     
     else if (whatDisplay == 2) {
-        display2.textContent = ''
-        display2.textContent = textToDisplay
+
+        if(!display1.textContent) {
+            display2.textContent = textToDisplay
+            operator = display2.textContent;
+        }
+
+        else {
+            display2.textContent = ''
+            display2.textContent = textToDisplay
+            operator = display2.textContent;
+            firstOperand = +display1.textContent;
+            display1.textContent = '';
+        }
+
+        
     }
-    
-    
-    
+}
+
+function equalOperation (firstOperand, operator, secondOperand) {
+    secondOperand = +display1.textContent;
+    display1.textContent = operate(firstOperand, operator, secondOperand);
+}
+
+function clear (){
+    firstOperand = 0;
+    operator = 0;
+    secondOperand = 0;
+    display1.textContent = '';
+    display2.textContent = '';
 }
 
 
