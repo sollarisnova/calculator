@@ -2,24 +2,42 @@ let firstOperand;
 let operator;
 let secondOperand;
 
-const display = document.querySelector('#display');
+const display1 = document.querySelector('#display-1');
+const display2 = document.querySelector('#display-2');
+
 const clear = document.querySelector('#clear-operator');
 const equal = document.querySelector('#equal-operator');
-const allButtons = [...document.querySelectorAll('.button')];
+const numberButtons = [...document.querySelectorAll('.numbers')];
+const operatorsButoons = [...document.querySelectorAll('.operators')]
 
 
 // let the button tell their text content
-for (let button of allButtons) {
-    button.addEventListener('click', () => updateDisplay(button.textContent));
+for (let button of numberButtons) {
+    button.addEventListener('click', () => updateDisplay(button.textContent, 1));
+}
+
+for (let operator of operatorsButoons) {
+    operator.addEventListener('click', () => updateDisplay(operator.textContent, 2));
 }
 
 equal.addEventListener('click', () => console.log(equal.textContent));
-clear.addEventListener('click', () => display.textContent = '');
+clear.addEventListener('click', () => display1.textContent = '');
 
 
 // this function update the display
-function updateDisplay (textToDisplay) {
-    display.textContent += textToDisplay
+function updateDisplay (textToDisplay, whatDisplay) {
+    
+    if (whatDisplay == 1) {
+        display1.textContent += textToDisplay
+    }
+    
+    else if (whatDisplay == 2) {
+        display2.textContent = ''
+        display2.textContent = textToDisplay
+    }
+    
+    
+    
 }
 
 

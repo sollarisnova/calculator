@@ -19,7 +19,12 @@ body {
     border-radius: 10px;
 }
 
-#display {
+#display-container {
+    display: flex;
+
+}
+
+#display-1, #display-2 {
     color: white;
     background-color: #02165B;
     height: 50px;
@@ -29,6 +34,14 @@ body {
     border: 5px solid #C60AD3;
     border-radius: 10px;
     font-size: 40px;
+}
+
+#display-1 {
+    flex: 5;
+}
+
+#display-2 {
+    flex: 1;
 }
 
 #operators-container {
