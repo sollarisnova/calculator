@@ -43,12 +43,12 @@ function updateDisplay (textToDisplay, whatDisplay) {
     
     switch (whatDisplay) {
         case 1:
-        display1.textContent += textToDisplay
+        display1.textContent += textToDisplay;
         break;
 
     case 2:
         if(!display1.textContent) {
-            display2.textContent = textToDisplay
+            display2.textContent = textToDisplay;
             operator = display2.textContent;
         }
 
