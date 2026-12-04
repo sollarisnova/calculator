@@ -76,7 +76,7 @@ div button{
     gap: 10px;
 }
 
-.numbers {
+.numbers, .point {
     color: white;
     width: 100px;
     height: 100px;
@@ -86,6 +86,11 @@ div button{
     background-color: #02165B;
     border-radius: 10px;
 
+}
+
+#back-space {
+    width: 80px;
+    font-size: 30px;
 }
 
 

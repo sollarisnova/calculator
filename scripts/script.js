@@ -1,6 +1,7 @@
 let firstOperand;
 let operator;
 let secondOperand;
+let resultShowed;
 
 const display1 = document.querySelector('#display-1');
 const display2 = document.querySelector('#display-2');
@@ -9,6 +10,8 @@ const clearButton = document.querySelector('#clear-operator');
 const equal = document.querySelector('#equal-operator');
 const numberButtons = [...document.querySelectorAll('.numbers')];
 const operatorsButoons = [...document.querySelectorAll('.operators')]
+const point = document.querySelector('#point');
+const backSpaceButton = document.querySelector('#back-space');
 
 
 // let the button tell their text content
@@ -20,19 +23,32 @@ for (let operator of operatorsButoons) {
     operator.addEventListener('click', () => updateDisplay(operator.textContent, 2));
 }
 
-equal.addEventListener('click', () => console.log(equalOperation(firstOperand, operator, secondOperand)));
+// eventlistener for specific buttons
+equal.addEventListener('click', () => equalOperation(firstOperand, operator, secondOperand));
+
 clearButton.addEventListener('click', () => clear());
+
+point.addEventListener('click', () => addPoint());
+
+backSpaceButton.addEventListener('click', () => backspace());
+
+//.addEventListener('click', () => backspace());
 
 
 // this function update the display
 function updateDisplay (textToDisplay, whatDisplay) {
-    
-    if (whatDisplay == 1) {
-        display1.textContent += textToDisplay
+
+    if (resultShowed == 1) {
+        display1.textContent = ''
+        resultShowed = 0;
     }
     
-    else if (whatDisplay == 2) {
+    switch (whatDisplay) {
+        case 1:
+        display1.textContent += textToDisplay
+        break;
 
+    case 2:
         if(!display1.textContent) {
             display2.textContent = textToDisplay
             operator = display2.textContent;
@@ -45,14 +61,22 @@ function updateDisplay (textToDisplay, whatDisplay) {
             firstOperand = +display1.textContent;
             display1.textContent = '';
         }
-
-        
+        break;
     }
 }
 
 function equalOperation (firstOperand, operator, secondOperand) {
+    resultShowed = 1;
     secondOperand = +display1.textContent;
-    display1.textContent = operate(firstOperand, operator, secondOperand);
+
+    if (operator == '/' && secondOperand == 0) {
+        display1.textContent = 'ERROR'
+    }
+
+    else {
+        display1.textContent = operate(firstOperand, operator, secondOperand);
+    }
+    
 }
 
 function clear (){
@@ -61,6 +85,17 @@ function clear (){
     secondOperand = 0;
     display1.textContent = '';
     display2.textContent = '';
+}
+
+function addPoint () {
+
+    if(!display1.textContent.includes('.')){
+        display1.textContent += '.'
+    }
+}
+
+function backspace () {
+    display1.textContent = display1.textContent.slice(0, -1);
 }
 
 
@@ -86,7 +121,6 @@ function operate (firstOperand, operator, secondOperand) {
             break;
     }   
 }
-
 
 
 //                          mathematical functions
