@@ -13,6 +13,35 @@ const backSpaceButton = document.querySelector('#back-space');
 const numberButtons = [...document.querySelectorAll('.numbers')];
 const point = document.querySelector('#point');
 
+document.addEventListener('keydown', (event) => {
+    const key = event.key;
+
+    if (key >= '0' && key <= 9) {
+        updateDisplay(key, 1)
+    }
+
+    if (key === '.') {
+        addPoint()
+    }
+
+    if (['/', '*', '-', '+'].includes(key)){
+        updateDisplay(key, 2)
+    }
+
+    if(key === 'Enter'){
+        equalOperation(firstOperand, operator, secondOperand)
+    }
+
+    if (key === 'Backspace') {
+        backspace()
+    }
+
+    if (key === 'Delete') {
+      clear()  
+    }
+
+});
+
 
 
 // let the button tell their text content
@@ -79,6 +108,8 @@ function equalOperation (firstOperand, operator, secondOperand) {
         if (!Number.isInteger(showNumber)) {
             showNumber = showNumber.toFixed(2);
         }
+
+        firstOperand = showNumber;
         
         display1.textContent = showNumber;  
 
