@@ -74,7 +74,14 @@ function equalOperation (firstOperand, operator, secondOperand) {
     }
 
     else {
-        display1.textContent = operate(firstOperand, operator, secondOperand);
+        let showNumber = operate(firstOperand, operator, secondOperand);
+        console.log({showNumber});
+        if (!Number.isInteger(showNumber)) {
+            showNumber = showNumber.toFixed(2);
+        }
+        
+        display1.textContent = showNumber;  
+
     }
     
 }
