@@ -6,12 +6,13 @@ let resultShowed;
 const display1 = document.querySelector('#display-1');
 const display2 = document.querySelector('#display-2');
 
-const clearButton = document.querySelector('#clear-operator');
-const equal = document.querySelector('#equal-operator');
-const numberButtons = [...document.querySelectorAll('.numbers')];
 const operatorsButoons = [...document.querySelectorAll('.operators')]
-const point = document.querySelector('#point');
+const equal = document.querySelector('#equal-operator');
+const clearButton = document.querySelector('#clear-operator');
 const backSpaceButton = document.querySelector('#back-space');
+const numberButtons = [...document.querySelectorAll('.numbers')];
+const point = document.querySelector('#point');
+
 
 
 // let the button tell their text content
@@ -25,14 +26,11 @@ for (let operator of operatorsButoons) {
 
 // eventlistener for specific buttons
 equal.addEventListener('click', () => equalOperation(firstOperand, operator, secondOperand));
-
 clearButton.addEventListener('click', () => clear());
-
 point.addEventListener('click', () => addPoint());
-
 backSpaceButton.addEventListener('click', () => backspace());
 
-//.addEventListener('click', () => backspace());
+
 
 
 // this function update the display
@@ -65,6 +63,8 @@ function updateDisplay (textToDisplay, whatDisplay) {
     }
 }
 
+
+// this function check if the user is trying to divide by zero annd show an error
 function equalOperation (firstOperand, operator, secondOperand) {
     resultShowed = 1;
     secondOperand = +display1.textContent;
